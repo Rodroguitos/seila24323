@@ -260,6 +260,8 @@ class HoloWindow(QWidget):
 
     def showEvent(self, event):
         super().showEvent(event)
+        if not self.isFullScreen():
+            QTimer.singleShot(0, self.showFullScreen)
         if self.capture_thread is None:
             self.start_capture()
         elif not self.capture_thread.isRunning():
